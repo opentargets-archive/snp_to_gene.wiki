@@ -1,0 +1,177 @@
+## Pipeline Overview
+This pipeline is used to assigned SNPs from both EVA(ClinVar) and GWAS Catalog to genes along with their SO consequence term. 
+
+The pipeline uses data from two sources:
+* Ensembl VEP REST API
+* Ensembl Perl API
+
+If VEP JSON is returned for a given SNP, it will be assigned gene from transcript that has the **_most_severe_consequence_**. For intergenic SNPs (~35% of GWAS Catalog), No VEP JSON is returned. For these the nearest gene at the five prime end is determined using the Ensembl Perl API. 
+
+The pipeline only assign to genes where the biotype is **_protein_coding & miRNA_**.
+
+## Pipeline Prerequisite
+* Obtain list of snps (TSV file) from EVA(ClinVAR) & GWAS, columns are:
+  1. chromosome
+  2. start_position
+  3. end_position
+  4. reference_allele ( 'na' if allele missing )
+  5. alternate_allele ( 'na' if allele missing )
+  6. strand
+  7. rs_id ( '-1' if rs_id not available )
+  8. rcv_id
+  9. ncbi_gene_id
+  10. nsv_id
+
+```sh
+7       4781213 4781216 GGAT    TGCTGTAAACTGTAACTGTAAA  +       rs397704705     RCV000000012    9907    -1
+7       4787735 4787748 GGACCTGCCCTGCT  -       +       rs397704709     RCV000000013    9907    -1
+```
+
+|  Release |  nov-16 |apr-16 |      
+|:---|---:|---:|
+| EVA  |   42974|  ? |   
+| GWAS  |  27104 | ?  |
+**Table: Unique SNPs counts**
+
+## Post-Pipeline Action
+* Handover the output to both EVA & GWAS for generation of JSON evidence string 
+
+## Pipeline Setup
+### Code checkout
+* Clone the pipeline snp_to_gene from CTTV repo
+```sh
+   cd ${HOME}/work/pipeline
+   git clone https://github.com/CTTV/snp_to_gene.git
+```
+* Clone latest release of required Ensembl Modules:
+```sh
+   cd ${HOME}/work/pipeline/
+   export ensembl_cvs_root_dir=`pwd`/lib
+   ./snp_to_gene/checkout_ensembl.sh ${ensembl_cvs_root_dir} release/86
+```
+* Create setup script:
+```sh
+  ./snp_to_gene/create_setup_script.sh ${ensembl_cvs_root_dir}
+```
+### Enviroment setup
+* Setup root directory
+```sh
+   cd ${HOME}/work
+   export ensembl_cvs_root_dir=`pwd`/lib
+```
+* Setup PERL5LIB & PATH
+```sh
+   . ${ensembl_cvs_root_dir}/setup.sh
+   echo   $PERL5LIB $PATH
+```
+
+### Running the Pipeline
+* Prepare list of unique identifier files from EVA or GWAS
+```sh
+   cut -f6 [data_from_provider_/coords_20161031].tsv | sort -u > [input_id_list].txt
+```
+* Split identifier file into smaller chunks of 1000 identifiers each
+```sh
+  split -l 1000 [input_file].txt [prefix_for_chunk_file]
+
+  # example :
+  split -l 1000 eva_sample_coords.tsv chunk_both_
+```
+* Create a chunk file list
+```sh
+  ls [prefix_for_chunk_file]* > chunk_file_list.txt
+ 
+  # example : 
+  ls chunk_both_* > chunk_file_list.txt
+```
+* Execute pipeline on lsf farm
+```sh
+   cd ${HOME}/work/pipeline/snp_to_gene
+   
+   while read line
+   do
+	echo process $line
+	echo bsub -q [farm_queue] "perl snp_assignment.pl $line > $line.out "
+	     bsub -q [farm_queue] "perl snp_assignment.pl $line > $line.out "
+   done < chunk_file_list.txt
+
+   # example :
+   while read line
+   do
+       echo process $line
+       bsub -q production-rh6 "perl snp_assignment.pl test_data/eva_chunk_1k_both/$line > test_data/eva_chunk_1k_both/$line.out "
+   done < test_data/eva_chunk_1k_both/chunk_file_list.txt 
+```
+### Pipeline Output 
+* Output TSV-separated file, columns are:
+ 1. rs_id
+ 2. In Ensembl check (1 for yes, 0 for no)
+ 3. Ensembl gene stable ID
+ 4. Gene symbol
+ 5. SO term
+ 6. Distance to nearest gene at 5’ (0 for intragenic variants)
+
+### Post-processing of Output
+* Merge output from chunk_file_list.txt
+```sh
+   cat *.out > [merge_of_all_chunk_files].out
+``` 
+* Final Merge using common identifier & remove duplicate lines (EVA only)
+```sh
+1) original input file e.g. coords_20161031.tsv
+
+    7       4781213 4781216 GGAT/TGCTGTAAACTGTAACTGTAAA     +       rs397704705     RCV000000012    9907    -1
+    7       4787735 4787748 GGACCTGCCCTGCT/-        +       rs397704709     RCV000000013    9907    -1             
+
+2) pipeline output file e.g. [merge_of_all_chunk_files].out
+
+    RCV000234827    0       Variant identifier NOT in Ensembl
+    RCV000227284    rs199474742     1       ENSG00000196712 NF1     stop_gained     0 
+```
+### Previous Release Statistics
+
+|  Release |  nov-16(EVA) |nov-16(GWAS) |      
+|:---|---:|---:|
+| unique rs_id    |42974 |27104 |   
+| annotated rs_id |42670 |21238 |
+| %annotated      |99.3% |78%   |
+|NOT in Ensembl   |34    |177   |   
+**Table: Unique SNPs annotated** 
+
+|  Release |  nov-16 |apr-16 |      
+|:---|---:|---:|
+| EVA  |   3555|  ? |   
+| GWAS  |  8543 | ?  |
+**Table: Unique genes assigned**
+
+|  Release |  nov-16(EVA) |nov-16(GWAS) |      
+|:---|---:|---:|
+| 5_prime_UTR_variant        |108  |217 |   
+| inframe_insertion          |183  |0   |
+| synonymous_variant         |257  |397 |
+| 3_prime_UTR_variant        |34   |714 |
+| stop_gained                |10208|16  |
+| splice_region_variant      |947  |78  |
+| start_lost                 |321  |0   |
+| splice_donor_variant       |2395 |2   |
+| stop_lost                  |85   |1   |
+| protein_altering_variant   |39   |0   |
+| splice_acceptor_variant    |1763 |3   |
+| downstream_gene_variant    |1    |788 |
+| missense_variant           |30686|925 | 
+| coding_sequence_variant    |19   |1   | 
+| upstream_gene_variant      |27   |1079|
+| nearest_gene_five_prime_end|173  |6866|
+| frameshift_variant         |12360|4   |
+| intron_variant             |365  |13372|
+| inframe_deletion           |871  |0   | 
+**Table: SO annotation profile** 
+
+### Related Wiki
+* [FTP Evidence Data Deposition](https://github.com/CTTV/infrastructure/wiki/FTP-Server--Data-Deposition)
+
+### Child Wiki
+* [miRNA Assigment Curation](https://github.com/CTTV/infrastructure/wiki/miRNA-Assignment-Curation)
+
+
+
