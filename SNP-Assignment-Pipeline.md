@@ -14,24 +14,33 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
   1. chromosome
   2. start_position
   3. end_position
-  4. reference_allele ( 'na' if allele missing )
-  5. alternate_allele ( 'na' if allele missing )
-  6. strand
-  7. rs_id ( '-1' if rs_id not available )
-  8. rcv_id
-  9. ncbi_gene_id
-  10. nsv_id
+  4. reference_allele ( '-' if allele missing )
+  5. alternate_allele ( '-' if allele missing )
+  6. strand ('-' if strand information missing)
+  7. variation type (INS/DEL/DUP, '-' if information missing)
+  8. rs_id ( '-1' if rs_id not available )
+  9. rcv_id (EVA only)
+  10. ncbi_gene_id (EVA only)
+  11. nsv_id (EVA only)
 
 ```sh
-7       4781213 4781216 GGAT    TGCTGTAAACTGTAACTGTAAA  +       rs397704705     RCV000000012    9907    -1
-7       4787735 4787748 GGACCTGCCCTGCT  -       +       rs397704709     RCV000000013    9907    -1
+7	4781213	4781216	GGAT	TGCTGTAAACTGTAACTGTAAA	+	INS	rs397704705	RCV000000012	9907	-1	indel
+7	4787735	4787748	GGACCTGCCCTGCT	-	+	DEL	rs397704709	RCV000000013	9907	-1	deletion
+11	126275389	126275389	C	T	+	INS	rs267606829	RCV000000015	55572	-1	single nucleotide variant
+11	126277517	126277517	A	G	+	INS	rs267606830	RCV000000016	55572	-1	single nucleotide variant
+6	26092913	26092913	G	A	+	INS	rs1800562	RCV000000019	3077	-1	single nucleotide variant
+6	26092913	26092913	G	A	+	INS	rs1800562	RCV000000020	3077	-1	single nucleotide variant
+6	26092913	26092913	G	A	+	INS	rs1800562	RCV000000021	3077	-1	single nucleotide variant
+6	26092913	26092913	G	A	+	INS	rs1800562	RCV000000022	3077	-1	single nucleotide variant
+6	26092913	26092913	G	A	+	INS	rs1800562	RCV000000023	3077	-1	single nucleotide variant
+6	26092913	26092913	G	A	+	INS	rs1800562	RCV000000024	3077	-1	single nucleotide variant
 ```
 
-|  Release |  nov-16 |apr-16 |      
+|  Release |  16.12 | 17.02 |      
 |:---|---:|---:|
 | EVA  |   42974|  ? |   
-| GWAS  |  27104 | ?  |
-**Table: Unique SNPs counts**
+| GWAS  |  27993 | 28449  |
+**Table: Variation counts**
 
 ## Post-Pipeline Action
 * Handover the output to both EVA & GWAS for generation of JSON evidence string 
@@ -66,16 +75,12 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 ```
 
 ### Running the Pipeline
-* Prepare list of unique identifier files from EVA or GWAS
+* Split identifier file into smaller chunks of 2000 variants each
 ```sh
-   cut -f6 [data_from_provider_/coords_20161031].tsv | sort -u > [input_id_list].txt
-```
-* Split identifier file into smaller chunks of 1000 identifiers each
-```sh
-  split -l 1000 [input_file].txt [prefix_for_chunk_file]
+  split -l 2000 [input_file].txt [prefix_for_chunk_file]
 
   # example :
-  split -l 1000 eva_sample_coords.tsv chunk_both_
+  split -l 2000 snp_2017_01_26.txt chunk_
 ```
 * Create a chunk file list
 ```sh
