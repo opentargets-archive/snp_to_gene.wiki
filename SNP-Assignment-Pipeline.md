@@ -135,21 +135,14 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 ```
 ### Previous Release Statistics
 
-|  Release | 16.12 | 17.02 |      
-|:---|---:|---:|
-| unique rs_id    | 27993 | 28449 |   
-| annotated rs_id | 21238 | 27500 |
-| %annotated      | 78%   | 93.38%|
-|NOT in Ensembl   |177    | 182   |   
-**Table: Unique SNPs annotated-GWAS** 
+|  Release | 16.12-GWAS | 17.02-GWAS || 16.12-EVA |      
+|:---|---:|---:|---:|---:|
+| unique rs_id    | 27993 | 28449 || 42974 |  
+| annotated rs_id | 21238 | 27500 || 42670 |
+| %annotated      | 78%   | 93.38%||  99.3%|  
+| NOT in Ensembl  | 177   | 182   ||  34   |
+**Table: Unique SNPs annotated** 
 
-|  Release | 16.12 | 17.02 |      
-|:---|---:|---:|
-| unique rs_id    |42974 | |   
-| annotated rs_id |42670 | |
-| %annotated      |99.3% | |
-|NOT in Ensembl   |34    | |   
-**Table: Unique SNPs annotated-EVA** 
 
 |  Release | 16.12 | 17.02 |      
 |:---|---:|---:|
