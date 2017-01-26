@@ -147,7 +147,7 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 |:---|---:|---:|
 | EVA   |  3555 |  ?   |   
 | GWAS  |  8543 | 9489 |
-**Table 1: Unique genes assigned**
+**Table 2: Unique genes assigned**
 
 |  Release | 16.12-GWAS | 17.02-GWAS || 16.12-EVA |      
 |:---|---:|---:|---:|---:|
@@ -170,10 +170,9 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 | frameshift_variant         |4   |4    ||12360|
 | intron_variant             |13372|14089||365 |
 | inframe_deletion           |0   | 0   ||871  |
-**Table: SO annotation profile** 
+**Table 3: SO annotation profile** 
 
 ### Related Wiki
-* [FTP Evidence Data Deposition](https://github.com/CTTV/infrastructure/wiki/FTP-Server--Data-Deposition)
 
 ### Child Wiki
 * [miRNA Assigment Curation](https://github.com/CTTV/infrastructure/wiki/miRNA-Assignment-Curation)
