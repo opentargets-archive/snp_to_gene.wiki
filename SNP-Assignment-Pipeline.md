@@ -14,14 +14,14 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
   1. chromosome
   2. start_position
   3. end_position
-  4. reference_allele ( default : '-' )
-  5. alternate_allele ( default : '-' )
-  6. strand           ( default : '-' )
-  7. variation type   ( INS/DEL/DUP, default : '-' )
-  8. rs_id            ( default : '-1' if rs_id not available )
-  9. rcv_id           ( EVA only)
-  10. ncbi_gene_id    ( EVA only)
-  11. nsv_id          ( EVA only)
+  4. reference_allele **_( default : '-' )_**
+  5. alternate_allele _**( default : '-' )**_
+  6. strand           _**( default : '-' )**_
+  7. variation type   _**( INS/DEL/DUP, default : '-' )**_
+  8. rs_id            _**( default : '-1' if rs_id not available )**_
+  9. rcv_id           _**( EVA only)**_
+  10. ncbi_gene_id    _**( EVA only)**_
+  11. nsv_id          _**( EVA only)**_
 
 ```sh
 7	4781213	4781216	GGAT	TGCTGTAAACTGTAACTGTAAA	+	INS	rs397704705	RCV000000012	9907	-1	indel
