@@ -141,36 +141,35 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 | annotated rs_id | 21238 | 27500 || 42670 |
 | %annotated      | 78%   | 93.38%||  99.3%|  
 | NOT in Ensembl  | 177   | 182   ||  34   |
-**Table: Unique SNPs annotated** 
-
+**Table 1: rs_id annotation** 
 
 |  Release | 16.12 | 17.02 |      
 |:---|---:|---:|
-| EVA  |   3555|  ? |   
-| GWAS  |  8543 | ?  |
-**Table: Unique genes assigned**
+| EVA   |  3555 |  ?   |   
+| GWAS  |  8543 | 9489 |
+**Table 1: Unique genes assigned**
 
-|  Release |  nov-16(EVA) |nov-16(GWAS) |      
-|:---|---:|---:|
-| 5_prime_UTR_variant        |108  |217 |   
-| inframe_insertion          |183  |0   |
-| synonymous_variant         |257  |397 |
-| 3_prime_UTR_variant        |34   |714 |
-| stop_gained                |10208|16  |
-| splice_region_variant      |947  |78  |
-| start_lost                 |321  |0   |
-| splice_donor_variant       |2395 |2   |
-| stop_lost                  |85   |1   |
-| protein_altering_variant   |39   |0   |
-| splice_acceptor_variant    |1763 |3   |
-| downstream_gene_variant    |1    |788 |
-| missense_variant           |30686|925 | 
-| coding_sequence_variant    |19   |1   | 
-| upstream_gene_variant      |27   |1079|
-| nearest_gene_five_prime_end|173  |6866|
-| frameshift_variant         |12360|4   |
-| intron_variant             |365  |13372|
-| inframe_deletion           |871  |0   | 
+|  Release | 16.12-GWAS | 17.02-GWAS || 16.12-EVA |      
+|:---|---:|---:|---:|---:|
+| 5_prime_UTR_variant        |217 |223 ||108   |   
+| inframe_insertion          |0   |0   ||183   |  
+| synonymous_variant         |397 |419 ||257   |
+| 3_prime_UTR_variant        |714 |747 ||34    |
+| stop_gained                |16  |18  ||10208 |
+| splice_region_variant      |78  |98  ||947   |
+| start_lost                 |0   |0   ||321   |
+| splice_donor_variant       |2   |2   ||2395  |
+| stop_lost                  |1   |1   ||85    |
+| protein_altering_variant   |0   |0   ||39    |
+| splice_acceptor_variant    |3   |3   ||1763  |
+| downstream_gene_variant    |788 |819 ||1     |
+| missense_variant           |925 |970 ||30686 |
+| coding_sequence_variant    |1   |1   ||19    |
+| upstream_gene_variant      |1079|1140||27    |
+| nearest_gene_five_prime_end|6866|12038||173  |
+| frameshift_variant         |4   |4    ||12360|
+| intron_variant             |13372|14089||365 |
+| inframe_deletion           |0   | 0   ||871  |
 **Table: SO annotation profile** 
 
 ### Related Wiki
