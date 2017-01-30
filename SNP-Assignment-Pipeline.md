@@ -35,13 +35,6 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 6	26092913	26092913	G	A	+	INS	rs1800562	RCV000000023	3077	-1	single nucleotide variant
 6	26092913	26092913	G	A	+	INS	rs1800562	RCV000000024	3077	-1	single nucleotide variant
 ```
-
-|  Release |  16.12 | 17.02 |      
-|:---|---:|---:|
-| EVA  |   42974|  ? |   
-| GWAS  |  27993 | 28449  |
-**Table: Variation counts**
-
 ## Post-Pipeline Action
 * Handover the output to both EVA & GWAS for generation of JSON evidence string 
 
