@@ -130,11 +130,10 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 
 |  Release | 16.12-GWAS | 17.02-GWAS || 16.12-EVA |      
 |:---|---:|---:|---:|---:|
-| unique rs_id    | 27993 | 28449 || 42974 |  
-| annotated rs_id | 21238 | 27500 || 42670 |
-| %annotated      | 78%   | 93.38%||  99.3%|  
-| NOT in Ensembl  | 177   | 182   ||  34   |
-**Table 1: rs_id annotation** 
+| variant  counts    | 27993 | 28449 || 42974 |  
+| variants annotated| 21260 | 27500 || 42670 |
+| %annotated      | 76%   | 96.7%||  99.3%|  
+**Table 1: variants annotation** 
 
 |  Release | 16.12 | 17.02 |      
 |:---|---:|---:|
