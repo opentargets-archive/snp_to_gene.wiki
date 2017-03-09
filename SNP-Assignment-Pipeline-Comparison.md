@@ -9,8 +9,8 @@ This document is to capture the gene assignment comparison between the existing 
 
 |  Entity | POSTGAP | S2G |      
 |:---|---:|---:|
-| rs_id   |   |     |   
-| ENSG^  |   |  |
-| GeneName  |   |  |
+| rs_id    | 84,601 | 27,500 |   
+| ENSG^    | 19,157 |  9,489 |
+| GeneName | 18,967 |  8,614 |
 
 * note: numbers are unique entity counts
