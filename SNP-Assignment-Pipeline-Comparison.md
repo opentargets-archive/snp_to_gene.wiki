@@ -21,3 +21,5 @@ We then ask:
 * What are a few examples of those with different ENSG* assignments ?
 * How many snps is specific only to POSTGAP ? **63,160** 
 * How many snps is specific only to S2G ? **6,059**
+
+![](https://cloud.githubusercontent.com/assets/6169985/23750271/0a94ac76-04c4-11e7-93fa-54831b74f27f.png)
