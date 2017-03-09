@@ -14,10 +14,10 @@ This document is to capture the gene assignment comparison between the existing 
 | GeneName | 18,966 |  8,614 |
 * note: numbers are unique entity counts
 
->We then ask:
-* How many common snps (rs_id) has gene assignment between the 2 methods ? 21,441
-* Subsequently, for those common snps how many have the same ENSG* assignments ? 16,130
-* Then, for those common snps how many **DO NOT** have the same ENSG* assignments ? 5,311
+We then ask:
+* How many common snps (rs_id) has gene assignment between the 2 methods ? **21,441**
+* Subsequently, for those common snps how many have the same ENSG* assignments ? **16,130**
+* Then, for those common snps how many **DO NOT** have the same ENSG* assignments ? **5,311**
 * What are a few examples of those with different ENSG* assignments ?
-* How many snps is specific only to POSTGAP ? 63,160 
-* How many snps is specific only to S2G ? 6,059
+* How many snps is specific only to POSTGAP ? **63,160** 
+* How many snps is specific only to S2G ? **6,059**
