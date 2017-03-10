@@ -18,7 +18,7 @@ This document is to capture the gene assignment comparison between the existing 
 
 We then ask:
 * How many common snps (rs_id) has gene assignment between the 2 methods ? **16,863**
-* Subsequently, for those common snps how many have the same ENSG* assignments ? **15,784 (~94%)**
+* Subsequently, for those common snps how many have the same ENSG* assignments ? **15,784**
 * Then, for those common snps how many **DO NOT** have the same ENSG* assignments ? **8,626**
 * What are a few examples of those with different ENSG* assignments ?
 * How many snps is specific only to POSTGAP ? **23,694** 
