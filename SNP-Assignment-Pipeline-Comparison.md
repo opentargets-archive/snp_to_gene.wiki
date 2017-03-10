@@ -14,7 +14,7 @@ This document is to capture the gene assignment comparison between the existing 
 | GeneName | 16,910 |  8,614 |
 * note: numbers are unique entity counts
 
-![](https://cloud.githubusercontent.com/assets/6169985/23795121/b5ea4ce4-058b-11e7-8aa2-556e98b36099.png)
+![](https://cloud.githubusercontent.com/assets/6169985/23795177/fc919ecc-058b-11e7-9b3c-e40e718d1122.png)
 We then ask:
 * How many common snps (rs_id) has gene assignment between the 2 methods ? **16,863**
 * Subsequently, for those common snps how many have the same ENSG* assignments ? **15,784 (~94%)**
