@@ -24,9 +24,9 @@ We then ask:
 * How many snps is specific only to POSTGAP ? **23,694** 
 * How many snps is specific only to S2G ? **10,637**
 
-But note that 15,784+8,626 NOT = 16,863.
+But note that _**15,784+8,626 NOT = 16,863**_.
 As the same rs_id can have > 1 gene assignments i.e
-```
+```sh
 rs12484776      ENSG00000100354 ENSG00000100354 both_same
 rs12484776      ENSG00000239900 ENSG00000100354 rsId_same
-```sh
+```
