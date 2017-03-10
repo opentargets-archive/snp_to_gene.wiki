@@ -38,7 +38,7 @@ rs118067775     ENSG00000152556 ENSG00000139620 rsId_same
 rs118067775     ENSG00000169884 ENSG00000139620 rsId_same
 ```
 
-Let's look at rs_id with only 1 gene assignments from POSTGAP method and is different from S2G method. There are 650 rs_id that fit this criteria
+Let's look at rs_id with only 1 gene assignments from POSTGAP method and is different from S2G method. There are **650** rs_id that fit this criteria
 ```sh
 rs886716        ENSG00000122548 ENSG00000086300 rsId_same       
 rs4460176       ENSG00000254106 ENSG00000112893 rsId_same       
