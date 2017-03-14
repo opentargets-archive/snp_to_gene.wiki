@@ -40,10 +40,10 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 
 ## Pipeline Setup
 ### Code checkout
-* Clone the pipeline snp_to_gene from CTTV repo
+* Clone snp_to_gene pipeline
 ```sh
    cd ${HOME}/work/pipeline
-   git clone https://github.com/CTTV/snp_to_gene.git
+   git clone https://github.com/opentargets/snp_to_gene.git
 ```
 * Clone latest release of required Ensembl Modules:
 ```sh
