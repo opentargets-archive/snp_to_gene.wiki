@@ -128,13 +128,11 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 ```
 ### Previous Release Statistics
 
-|  Release | 16.12-GWAS | 17.02-GWAS | 16.12-EVA | 17.02-EVA |       
-|:---|---:|---:|---:|---:|
-| variant  counts    | 27,993 | 28,449 | 42,974 | 44,844 |  
-
-| variants annotated| 21,260 | 27,500 || 42,537 | 44,568 |
-| %annotated      | 76%   | 96.7%||  98.98%| 100% |  
-
+|  Release | 16.12-GWAS | 17.02-GWAS | 16.12-EVA | 17.02-EVA | 17.04-EVA       
+|:---|---:|---:|---:|---:|---:|
+| variant  counts    | 27,993 | 28,449 | 42,974 | 44,844 |  |
+| variants annotated| 21,260 | 27,500 || 42,537 | 44,568 |  |
+| %annotated      | 76%   | 96.7%||  98.98%| 100% |  |
 **Table 1: variants annotation** 
 
 |  Release | 16.12 | 17.02 |      
