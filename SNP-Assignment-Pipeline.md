@@ -108,23 +108,21 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
  4. Gene symbol
  5. SO term
  6. Distance to nearest gene at 5’ (0 for intragenic variants)
-
+```sh
+rs397704705     1       ENSG00000242802 AP5Z1   stop_gained     0
+rs397704709     1       ENSG00000242802 AP5Z1   frameshift_variant      0
+rs267606829     1       ENSG00000110074 FOXRED1 stop_gained     0
+rs267606829     1       ENSG00000110074 FOXRED1 stop_gained     0
+rs267606830     1       ENSG00000110074 FOXRED1 missense_variant        0
+```
 ### Post-processing of Output
 * Merge output from chunk_file_list.txt
 ```sh
    cat *.out > [merge_of_all_chunk_files].out
 ``` 
-* Final Merge using common identifier & remove duplicate lines (EVA only)
+* Remove duplicate lines 
 ```sh
-1) original input file e.g. coords_20161031.tsv
-
-    7       4781213 4781216 GGAT/TGCTGTAAACTGTAACTGTAAA     +       rs397704705     RCV000000012    9907    -1
-    7       4787735 4787748 GGACCTGCCCTGCT/-        +       rs397704709     RCV000000013    9907    -1             
-
-2) pipeline output file e.g. [merge_of_all_chunk_files].out
-
-    RCV000234827    0       Variant identifier NOT in Ensembl
-    RCV000227284    rs199474742     1       ENSG00000196712 NF1     stop_gained     0 
+sort [merge_of_all_chunk_files].out | uniq
 ```
 ### Previous Release Statistics
 
