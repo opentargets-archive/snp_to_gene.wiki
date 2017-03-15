@@ -102,30 +102,30 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 ```
 ### Pipeline Output 
 * Output TSV-separated file, columns are:
- 1. rs_id
- 2. In Ensembl check (1 for yes, 0 for no)
- 3. Ensembl gene stable ID
- 4. Gene symbol
- 5. SO term
- 6. Distance to nearest gene at 5’ (0 for intragenic variants)
+  1. rs_id
+  2. In Ensembl check (1 for yes, 0 for no)
+  3. Ensembl gene stable ID
+  4. Gene symbol
+  5. SO term
+  6. Distance to nearest gene at 5’ (0 for intragenic variants)
 ```sh
-rs397704705     1       ENSG00000242802 AP5Z1   stop_gained     0
-rs397704709     1       ENSG00000242802 AP5Z1   frameshift_variant      0
-rs267606829     1       ENSG00000110074 FOXRED1 stop_gained     0
-rs267606829     1       ENSG00000110074 FOXRED1 stop_gained     0
-rs267606830     1       ENSG00000110074 FOXRED1 missense_variant        0
+  rs397704705     1       ENSG00000242802 AP5Z1   stop_gained     0
+  rs397704709     1       ENSG00000242802 AP5Z1   frameshift_variant      0
+  rs267606829     1       ENSG00000110074 FOXRED1 stop_gained     0
+  rs267606829     1       ENSG00000110074 FOXRED1 stop_gained     0
+  rs267606830     1       ENSG00000110074 FOXRED1 missense_variant        0
 ```
 ### Post-processing of Output
 * Merge output from chunk_file_list.txt
 ```sh
-   cat *.out > [merge_of_all_chunk_files].out
+  cat *.out > [merge_of_all_chunk_files].out
 ``` 
 * Remove duplicate lines 
 ```sh
-sort [merge_of_all_chunk_files].out | uniq
+  sort [merge_of_all_chunk_files].out | uniq
 ```
-### Previous Release Statistics
 
+### Previous Release Statistics
 |  Release | 16.12-GWAS | 17.02-GWAS | 16.12-EVA | 17.02-EVA | 17.04-EVA       
 |:---|---:|---:|---:|---:|---:|
 | unique rs_id counts   | 27,993 | 28,449 | 42,974 | 44,843 | 49,414 |
