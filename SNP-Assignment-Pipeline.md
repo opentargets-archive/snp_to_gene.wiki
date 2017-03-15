@@ -139,29 +139,33 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 | EVA   |  3555 |  ?   | 3724 |   
 | GWAS  |  8543 | 9489 | |
 
-
-|  Release | 16.12-GWAS | 17.02-GWAS || 16.12-EVA |      
+#### SO annotation profile** 
+|  Release | 16.12-GWAS | 17.02-GWAS | 16.12-EVA | 17.04-EVA |      
 |:---|---:|---:|---:|---:|
-| 5_prime_UTR_variant        |217 |223 ||108   |   
-| inframe_insertion          |0   |0   ||183   |  
-| synonymous_variant         |397 |419 ||257   |
-| 3_prime_UTR_variant        |714 |747 ||34    |
-| stop_gained                |16  |18  ||10208 |
-| splice_region_variant      |78  |98  ||947   |
-| start_lost                 |0   |0   ||321   |
-| splice_donor_variant       |2   |2   ||2395  |
-| stop_lost                  |1   |1   ||85    |
-| protein_altering_variant   |0   |0   ||39    |
-| splice_acceptor_variant    |3   |3   ||1763  |
-| downstream_gene_variant    |788 |819 ||1     |
-| missense_variant           |925 |970 ||30686 |
-| coding_sequence_variant    |1   |1   ||19    |
-| upstream_gene_variant      |1079|1140||27    |
-| nearest_gene_five_prime_end|6866|12038||173  |
-| frameshift_variant         |4   |4    ||12360|
-| intron_variant             |13372|14089||365 |
-| inframe_deletion           |0   | 0   ||871  |
-**Table 3: SO annotation profile** 
+| 5_prime_UTR_variant        |217 |223 |108   |96  |
+| inframe_insertion          |0   |0   |183   |157 | 
+| synonymous_variant         |397 |419 |257   |315 |
+| 3_prime_UTR_variant        |714 |747 |34    |36  |
+| stop_gained                |16  |18  |10208 |8465|
+| splice_region_variant      |78  |98  |947   |807 |
+| start_lost                 |0   |0   |321   |256 |
+| splice_donor_variant       |2   |2   |2395  |2002|
+| stop_lost                  |1   |1   |85    |69  |
+| protein_altering_variant   |0   |0   |39    |46  |
+| splice_acceptor_variant    |3   |3   |1763  |2063|
+| downstream_gene_variant    |788 |819 |1     |1   |
+| missense_variant           |925 |970 |30686 |22358|
+| coding_sequence_variant    |1   |1   |19    |35  |
+| upstream_gene_variant      |1079|1140|27    |23  |
+| nearest_gene_five_prime_end|6866|12038|173  |32  |
+| frameshift_variant         |4   |4    |12360|10632|
+| intron_variant             |13372|14089|365 |278 |
+| inframe_deletion           |0   |0    |871  |778 |
+| transcript_ablation        |na  |na   |na   |51  |
+| non_coding_transcript_exon_variant|na |na |na |1 |
+| mature_miRNA_variant       |na  |na   |na |na |3 |
+
+
 
 ### Related Wiki
 
