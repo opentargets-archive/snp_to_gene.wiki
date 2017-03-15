@@ -133,13 +133,13 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 | unique rs_id annotated| 21,260 | 27,500 | 42,537 | 44,568 | 49,124 |
 | %annotated            | 76%    | 96.7%  | 98.98% | 99.38% | 99.41% |
 
-#### Unique ENSG genes assigned
+#### Table: Unique ENSG genes assigned
 |  Release | 16.12 | 17.02 | 17.04 |    
 |:---|---:|---:|---:|
 | EVA   |  3555 |  ?   | 3724 |   
 | GWAS  |  8543 | 9489 | |
 
-#### SO annotation profile** 
+#### Table: SO annotation profile 
 |  Release | 16.12-GWAS | 17.02-GWAS | 16.12-EVA | 17.04-EVA |      
 |:---|---:|---:|---:|---:|
 | 5_prime_UTR_variant        |217 |223 |108   |96  |
@@ -163,14 +163,10 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 | inframe_deletion           |0   |0    |871  |778 |
 | transcript_ablation        |na  |na   |na   |51  |
 | non_coding_transcript_exon_variant|na |na |na |1 |
-| mature_miRNA_variant       |na  |na   |na |na |3 |
-
-
+| mature_miRNA_variant       |na  |na   |na |3 |
 
 ### Related Wiki
 
-### Child Wiki
-* [miRNA Assigment Curation](https://github.com/CTTV/infrastructure/wiki/miRNA-Assignment-Curation)
 
 
 
