@@ -97,8 +97,8 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
    while read line
    do
        echo process $line
-       bsub -q production-rh6 "perl snp_assignment.pl test_data/eva_chunk_1k_both/$line > test_data/eva_chunk_1k_both/$line.out "
-   done < test_data/eva_chunk_1k_both/chunk_file_list.txt 
+       bsub -q production-rh6 "perl snp_assignment.pl test_data/snp_list/eva/$line > test_data/snp_list/eva/$line.out "
+   done < test_data/snp_list/eva/chunk_file_list.txt 
 ```
 ### Pipeline Output 
 * Output TSV-separated file, columns are:
