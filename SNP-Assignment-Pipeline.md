@@ -127,11 +127,11 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 
 ### Previous Release Statistics
 
-|  Release | 16.12-GWAS | 17.02-GWAS | 16.12-EVA | 17.02-EVA | 17.04-EVA       
-|:---|---:|---:|---:|---:|---:|
-| unique rs_id counts   | 27,993 | 28,449 | 42,974 | 44,843 | 49,414 |
-| unique rs_id annotated| 21,260 | 27,500 | 42,537 | 44,568 | 49,124 |
-| %annotated            | 76%    | 96.7%  | 98.98% | 99.38% | 99.41% |
+|  Release | 16.12-GWAS | 17.02-GWAS | 17.04-GWAS | 16.12-EVA | 17.02-EVA | 17.04-EVA       
+|:---|---:|---:|---:|---:|---:|---:|
+| unique rs_id counts   | 27,993 | 28,449 | 29,817 | 42,974 | 44,843 | 49,414 |
+| unique rs_id annotated| 21,260 | 27,500 | ? | 42,537 | 44,568 | 49,124 |
+| %annotated            | 76%    | 96.7%  | ? | 98.98% | 99.38% | 99.41% |
 
 #### Table: Unique ENSG genes assigned
 |  Release | 16.12 | 17.02 | 17.04 |    
