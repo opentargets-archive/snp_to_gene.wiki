@@ -34,6 +34,7 @@ rs7741183 ENSG00000131018 ENSG00000131018 both_same
 ```
 
 Let's look at rs_id with only 1 gene assignments from POSTGAP method and is different from S2G method. There are **76** rs_id that fit this criteria
+
 |  rs_id | POSTGAP | S2G |      
 |:---|---:|---:|
 |rs117375698 | ENSG00000126524 (SBDS - reverse) | ENSG00000198874 (TYW1 - forward)|
