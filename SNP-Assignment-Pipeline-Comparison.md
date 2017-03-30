@@ -5,7 +5,7 @@ This document is to capture the gene assignment comparison between the existing 
 ## The Comparison
 
 * Latest POSTGAP [output](https://storage.cloud.google.com/otar024-postgap/postgap.20170322.txt.gz)
-* Latest S2G output
+* Latest S2G output GRCH37 using GWAS [latest data](https://storage.googleapis.com/otar009-gwas/17.04/gwas_snp_2017_03_20.txt) 
 
 |  Entity | POSTGAP | S2G |      
 |:---|---:|---:|
@@ -15,7 +15,6 @@ This document is to capture the gene assignment comparison between the existing 
 
 * note1: numbers are unique entity counts
 * note2: POSTGAP only gwas_snps_ids with id_snp_is_gwas=TRUE 
-* note3: both methods based on GRCH37
 
 ![](https://cloud.githubusercontent.com/assets/6169985/24500363/f678df80-153c-11e7-9d2c-98fbdf954d7d.png)
 
