@@ -1,1 +1,1 @@
-Welcome to the snp_to_gene wiki!
+Welcome to the S2G wiki!
