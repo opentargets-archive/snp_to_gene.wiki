@@ -9,45 +9,33 @@ This document is to capture the gene assignment comparison between the existing 
 
 |  Entity | POSTGAP | S2G |      
 |:---|---:|---:|
-| rs_id    | 40,557 | 27,500 |   
-| ENSG*    | 17,034 |  9,489 |
-| GeneName | 16,910 |  8,614 |
-* note: numbers are unique entity counts
+| rs_id    | 63,889 | 28,541 |   
+| ENSG*    | 18,275 |  8,951 |
+| GeneName | 18,117 |  8,899 |
+
+* note1: numbers are unique entity counts
+* note2: POSTGAP only gwas_snps_ids with id_snp_is_gwas=TRUE 
+* note3: both methods based on GRCH37
 
 ![](https://cloud.githubusercontent.com/assets/6169985/24500363/f678df80-153c-11e7-9d2c-98fbdf954d7d.png)
 
 We then ask:
-* How many common snps (rs_id) has gene assignment between the 2 methods ? **16,863**
-* Subsequently, for those common snps how many have the same ENSG* assignments ? **15,784**
-* Then, for those common snps how many **DO NOT** have the same ENSG* assignments ? **8,626**
+* How many common snps (rs_id) has gene assignment between the 2 methods ? **19,503**
+* Subsequently, for those common snps how many have the same ENSG* assignments ? **19,217**
+* Then, for those common snps how many **DO NOT** have the same ENSG* assignments ? **9,277**
 * What are a few examples of those with different ENSG* assignments ?
-* How many snps is specific only to POSTGAP ? **23,694** 
-* How many snps is specific only to S2G ? **10,637**
+* How many snps is specific only to POSTGAP ? **44,386** 
+* How many snps is specific only to S2G ? **9,037**
 
-But note that _**15,784+8,626 NOT = 16,863**_.
+But note that _**19,217+9,277 NOT = 19,503**_.
 As the same rs_id can have > 1 gene assignments in POSTGAP i.e
 ```sh
-rs12484776      ENSG00000100354 ENSG00000100354 both_same
-rs12484776      ENSG00000239900 ENSG00000100354 rsId_same
-rs118067775     ENSG00000079387 ENSG00000139620 rsId_same
-rs118067775     ENSG00000139620 ENSG00000139620 both_same
-rs118067775     ENSG00000174243 ENSG00000139620 rsId_same
-rs118067775     ENSG00000005175 ENSG00000139620 rsId_same
-rs118067775     ENSG00000255863 ENSG00000139620 rsId_same
-rs118067775     ENSG00000152556 ENSG00000139620 rsId_same
-rs118067775     ENSG00000169884 ENSG00000139620 rsId_same
+rs7741183 ENSG00000181472 ENSG00000131018 rsId_same
+rs7741183 ENSG00000131018 ENSG00000131018 both_same
 ```
 
-Let's look at rs_id with only 1 gene assignments from POSTGAP method and is different from S2G method. There are **650** rs_id that fit this criteria
-```sh
-rs886716        ENSG00000122548 ENSG00000086300 rsId_same       
-rs4460176       ENSG00000254106 ENSG00000112893 rsId_same       
-rs7014900       ENSG00000253207 ENSG00000164796 rsId_same       
-rs2608053       ENSG00000256655 ENSG00000280151 rsId_same       
-rs1847505       ENSG00000197991 ENSG00000280165 rsId_same       
-rs6009583       ENSG00000188511 ENSG00000100425 rsId_same       
-rs17665162      ENSG00000180872 ENSG00000226733 rsId_same       
-rs12306296      ENSG00000181234 ENSG00000255595 rsId_same       
-rs10916248      ENSG00000269358 ENSG00000143756 rsId_same       
-rs941823        ENSG00000269120 ENSG00000150907 rsId_same   
-```
+Let's look at rs_id with only 1 gene assignments from POSTGAP method and is different from S2G method. There are **76** rs_id that fit this criteria
+|  rs_id | POSTGAP | S2G |      
+|:---|---:|---:|
+|rs117375698 | ENSG00000126524 (SBDS - reverse) | ENSG00000198874 (TYW1 - forward)|
+|rs12996281  | ENSG00000153823 (PID1) | ENSG00000153820 (SPHKAP)|
