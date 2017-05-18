@@ -125,7 +125,7 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
   ls [prefix_for_chunk_file]* > chunk_file_list.txt
  
   # example : 
-  ls chunk_both_* > chunk_file_list.txt
+  ls chunk_* > chunk_file_list.txt
 ```
 * Execute pipeline on lsf farm
 ```sh
