@@ -49,7 +49,7 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 |  Release | 16.12-EVA | 17.02-EVA | 17.04-EVA | 17.06-EVA |       
 |---:|---:|---:|---:|---:|
 | unique rs_id counts   | 42,974 | 44,843 | 49,392 (NO NT expansion) | 62,185 (NO NT expansion) |
-| unique rs_id annotated| 42,537 | 44,568 | 47,083 (NO NT expansion) | (NO NT expansion)
+| unique rs_id annotated| 42,537 | 44,568 | 47,083 (NO NT expansion) | 61,755 (NO NT expansion)
 
 ### Table: Unique ENSG genes assigned
 |  Release | 16.12 | 17.02 | 17.04 |    
