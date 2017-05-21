@@ -52,10 +52,10 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 | unique rs_id annotated| 42,537 | 44,568 | 47,083 (NO NT expansion) | 61,755 (NO NT expansion)
 
 ### Table: Unique ENSG genes assigned
-|  Release | 16.12 | 17.02 | 17.04 |    
-|:---|---:|---:|---:|
-| EVA   |  3555 |  ?   | 3724 |   
-| GWAS  |  8543 | 9489 | 9699 |
+|  Release | 16.12 | 17.02 | 17.04 | 17.06 |    
+|:---|---:|---:|---:|---:|
+| EVA   |  3555 |  ?   | 3724 | 4108 |   
+| GWAS  |  8543 | 9489 | 9699 | |
 
 #### Table: SO annotation profile 
 |  Release | 16.12-GWAS | 17.02-GWAS | 16.12-EVA | 17.04-EVA |      
