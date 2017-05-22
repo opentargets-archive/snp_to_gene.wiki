@@ -50,8 +50,8 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 |  Release | 17.02 | 17.04 | 17.06 |       
 |---:|---:|---:|---:|
 | unique rs_id counts   | 44,843 | 49,392 (NO NT expansion) | 62,185 (NO NT expansion) |
-| unique rs_id annotated| 44,568 | 47,083 (NO NT expansion) | 61,755 (NO NT expansion) |
-| % rs_id annotated     | 99.38% | 95.32% | 99.30 |
+| unique rs_id annotated| ? | 44,434 (NO NT expansion) | 58,146 (NO NT expansion) |
+| % rs_id annotated     | ? | 89.96% | 93.50 |
 
 
 ## Pipeline Setup
