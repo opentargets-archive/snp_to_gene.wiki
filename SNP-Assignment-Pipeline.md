@@ -53,37 +53,6 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 | unique rs_id annotated| 44,568 | 47,083 (NO NT expansion) | 61,755 (NO NT expansion) |
 | % rs_id annotated     | 99.38% | 95.32% | 99.30 |
 
-### Table: Unique ENSG genes assigned
-|  Release | 17.02 | 17.04 | 17.06 |    
-|:---|---:|---:|---:|
-| EVA   |  ?   | 3724 | 4108 |   
-| GWAS  | 9489 | 9697 | x|
-
-#### Table: SO annotation profile 
-|  Release | 16.12-GWAS | 17.02-GWAS | 16.12-EVA | 17.04-EVA |      
-|:---|---:|---:|---:|---:|
-| 5_prime_UTR_variant        |217 |223 |108   |96  |
-| inframe_insertion          |0   |0   |183   |157 | 
-| synonymous_variant         |397 |419 |257   |315 |
-| 3_prime_UTR_variant        |714 |747 |34    |36  |
-| stop_gained                |16  |18  |10208 |8465|
-| splice_region_variant      |78  |98  |947   |807 |
-| start_lost                 |0   |0   |321   |256 |
-| splice_donor_variant       |2   |2   |2395  |2002|
-| stop_lost                  |1   |1   |85    |69  |
-| protein_altering_variant   |0   |0   |39    |46  |
-| splice_acceptor_variant    |3   |3   |1763  |2063|
-| downstream_gene_variant    |788 |819 |1     |1   |
-| missense_variant           |925 |970 |30686 |22358|
-| coding_sequence_variant    |1   |1   |19    |35  |
-| upstream_gene_variant      |1079|1140|27    |23  |
-| nearest_gene_five_prime_end|6866|12038|173  |32  |
-| frameshift_variant         |4   |4    |12360|10632|
-| intron_variant             |13372|14089|365 |278 |
-| inframe_deletion           |0   |0    |871  |778 |
-| transcript_ablation        |na  |na   |na   |51  |
-| non_coding_transcript_exon_variant|na |na |na |1 |
-| mature_miRNA_variant       |na  |na   |na |3 |
 
 ## Pipeline Setup
 ### Code checkout
