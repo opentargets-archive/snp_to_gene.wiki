@@ -40,10 +40,11 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 
 ## Previous Release Statistics
 ### _GWAS_
-|  Release | 16.12-GWAS | 17.02-GWAS | 17.04-GWAS |
-|:---|---:|---:|---:|
-| unique rs_id counts   | 27,993 | 28,449 | 29,817 | 42,974 | 
-| unique rs_id annotated| 21,260 | 27,500 | 28,833 | 42,537 | 
+|  Release | 17.02 | 17.04 | 17.06 |
+|---:|---:|---:|---:|
+| unique rs_id counts   | 28,449 | 29,817 | 42,974 | 41,332 |
+| unique rs_id annotated| 27,500 | 28,833 | 42,537 | xxxx |
+| % rs_id annotated | 96.66% | 96.66% | 98.98% | |
 
 ### _EVA_
 |  Release | 16.12-EVA | 17.02-EVA | 17.04-EVA | 17.06-EVA |       
