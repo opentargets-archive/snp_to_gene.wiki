@@ -79,10 +79,10 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
   echo $PERL5LIB $PATH
 ```
 ### Running the Pipeline
-* Split identifier file into smaller chunks of 2000 variants each
+* Split identifier file into smaller chunks of variants each
 ```sh
   cd [directory_of_snp_list_file]
-  split -l 2000 [input_file].txt [prefix_for_chunk_file]
+  split -l [chunk_size e.g.2000] [input_file].txt [prefix_for_chunk_file]
 ```
 * Create a chunk file list
 ```sh
