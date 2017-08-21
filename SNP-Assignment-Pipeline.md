@@ -55,7 +55,7 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 * excluding NT expansion
 
 ## Pipeline Setup
-### Code checkout
+### Code library/pipeline & Enviroment Setup
 * Clone snp_to_gene pipeline
 ```sh
    cd ${HOME}/work/pipeline
@@ -63,13 +63,16 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 ```
 * Clone latest release of required Ensembl Modules:
 ```sh
-   cd ${HOME}/work/pipeline/
-   export ensembl_cvs_root_dir=`pwd`/lib
-   ./snp_to_gene/checkout_ensembl.sh ${ensembl_cvs_root_dir} release/86
+   cd ${HOME}/work/lib/
+   mkdir ${HOME}/work/lib/ensembl_env #as required
+   cd ${HOME}/work/lib/ensembl_env
+
+   ENS_VERSION=89
+   . /nfs/panda/ensembl/production/ensprod/ensembl-production_private/release_coordination/scripts/setup_environment.sh -e $ENS_VERSION
 ```
 * Create setup script:
 ```sh
-  ./snp_to_gene/create_setup_script.sh ${ensembl_cvs_root_dir}
+  . ensembl.env 
 ```
 ### Enviroment setup
 * Setup root directory
