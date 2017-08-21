@@ -43,8 +43,8 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 |  Release | 17.02 | 17.04 | 17.06 | 17.09 |
 |---:|---:|---:|---:|---:|
 | unique rs_id counts   | 28,421 | 29,817 | 41,627 | 48,293 |
-| unique rs_id annotated| ? | 28,350 | 39,746 | |
-| % rs_id annotated     | ? | 95% | 95.5% | |
+| unique rs_id annotated| ? | 28,350 | 39,746 | 45,847 |
+| % rs_id annotated     | ? | 95% | 95.5% | 94.93% |
 
 ### _EVA_
 |  Release | 17.02 | 17.04 | 17.06 |       
