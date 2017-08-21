@@ -55,7 +55,7 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 * excluding NT expansion
 
 ## Pipeline Setup
-### Code library/pipeline & Enviroment Setup
+### Library/pipeline & Enviroment Setup
 * Clone snp_to_gene pipeline
 ```sh
    cd ${HOME}/work/pipeline
@@ -76,22 +76,17 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 * Execute enviroment setup script:
 ```sh
   . ensembl.env 
+  echo $PERL5LIB $PATH
 ```
-
 ### Running the Pipeline
 * Split identifier file into smaller chunks of 2000 variants each
 ```sh
+  cd [directory_of_snp_list_file]
   split -l 2000 [input_file].txt [prefix_for_chunk_file]
-
-  # example :
-  split -l 2000 snp_2017_01_26.txt chunk_
 ```
 * Create a chunk file list
 ```sh
   ls [prefix_for_chunk_file]* > chunk_file_list.txt
- 
-  # example : 
-  ls chunk_* > chunk_file_list.txt
 ```
 * Execute pipeline on lsf farm
 ```sh
@@ -100,16 +95,8 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
    while read line
    do
 	echo process $line
-	echo bsub -q [farm_queue] "perl snp_assignment.pl $line > $line.out "
-	     bsub -q [farm_queue] "perl snp_assignment.pl $line > $line.out "
-   done < chunk_file_list.txt
-
-   # example :
-   while read line
-   do
-       echo process $line
-       bsub -q production-rh7 "perl snp_assignment.pl snp_list/eva/$line > snp_list/eva/$line.out "
-   done < snp_list/eva/chunk_file_list.txt 
+	     bsub -q [farm_queue] "perl snp_assignment.pl [directory_of_snp_list_file]/$line > [directory_of_snp_list_file]/$line.out "
+   done < [directory_of_snp_list_file]/chunk_file_list.txt
 ```
 ### Pipeline Output 
 * Output TSV-separated file, columns are:
