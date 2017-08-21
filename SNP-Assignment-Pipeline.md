@@ -64,26 +64,18 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 * Clone latest release of required Ensembl Modules:
 ```sh
    cd ${HOME}/work/lib/
-   mkdir ${HOME}/work/lib/ensembl_env #as required
+   # create directory if it is not there
+   mkdir ${HOME}/work/lib/ensembl_env 
+   
+   # this will create the setup script ensembl.env
    cd ${HOME}/work/lib/ensembl_env
-
    ENS_VERSION=89
    . /nfs/panda/ensembl/production/ensprod/ensembl-production_private/release_coordination/scripts/setup_environment.sh -e $ENS_VERSION
+
 ```
-* Create setup script:
+* Execute enviroment setup script:
 ```sh
   . ensembl.env 
-```
-### Enviroment setup
-* Setup root directory
-```sh
-   cd ${HOME}/work
-   export ensembl_cvs_root_dir=`pwd`/lib
-```
-* Setup PERL5LIB & PATH
-```sh
-   . ${ensembl_cvs_root_dir}/setup.sh
-   echo   $PERL5LIB $PATH
 ```
 
 ### Running the Pipeline
