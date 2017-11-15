@@ -82,12 +82,14 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 * Split identifier file into smaller chunks of variants each
 ```sh
   cd [directory_of_snp_list_file]
-  split -l [chunk_size] [snp_list_file].txt [prefix_for_chunk_file]
+
+  split -l [chunk_size] [snp_list_file].txt [prefix]
   split -l 4500 gwas_snp_2017_11_15.txt chunkGWAS_
 ```
 * Create a chunk file list
 ```sh
-  ls [prefix_for_chunk_file]* > chunk_file_list.txt
+  ls [prefix]* > chunk_file_list.txt
+  ls chunkGWAS_* > chunk_file_list.txt
 ```
 * Execute pipeline on lsf farm
 ```sh
