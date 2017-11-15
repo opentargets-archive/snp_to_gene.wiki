@@ -81,7 +81,7 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 ### Running the Pipeline
 * Split identifier file into smaller chunks of variants each
 ```sh
-  cd [directory_of_snp_list_file]
+  cd [snp_list_file_directory]
 
   split -l [chunk_size] [snp_list_file].txt [prefix]
   split -l 4500 gwas_snp_2017_11_15.txt chunkGWAS_
@@ -97,9 +97,15 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
    
    while read line
    do
-	echo process $line
-	     bsub -q [farm_queue] "perl snp_assignment.pl [directory_of_snp_list_file]/$line > [directory_of_snp_list_file]/$line.out "
-   done < [directory_of_snp_list_file]/chunk_file_list.txt
+     echo process $line
+     bsub -q [farm_queue] "perl snp_assignment.pl [snp_list_file_directory]/$line > [snp_list_file_directory]/$line.out "
+   done < [snp_list_file_directory]/chunk_file_list.txt
+
+   while read line
+   do
+       echo process $line
+       bsub -q production-rh7 "perl snp_assignment.pl data/$line > data/$line.out "
+   done < data/chunk_file_list.txt
 ```
 ### Pipeline Output 
 * Output TSV-separated file, columns are:
