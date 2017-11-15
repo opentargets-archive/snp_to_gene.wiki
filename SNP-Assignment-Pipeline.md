@@ -126,10 +126,12 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 * Merge output from chunk_file_list.txt
 ```sh
   cat *.out > [merge_of_all_chunk_files].out
+  cat data/*.out > data/mergeGWAS.out
 ``` 
 * Remove duplicate lines 
 ```sh
   sort [merge_of_all_chunk_files].out | uniq
+  sort data/mergeGWAS.out | uniq > data/mergeGWAS_uniq.out 
 ```
 
 
