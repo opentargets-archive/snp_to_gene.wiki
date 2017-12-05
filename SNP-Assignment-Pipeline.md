@@ -75,7 +75,10 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
 ```
 * Execute enviroment setup script:
 ```sh
-  . ensembl.env 
+  cd /homes/ckong/work
+  export ensembl_cvs_root_dir=`pwd`/lib
+  export PERL5LIB=${ensembl_cvs_root_dir}/ensembl/modules:$PERL5LIB
+  export PERL5LIB=${ensembl_cvs_root_dir}/ensembl-variation/modules:$PERL5LIB
   echo $PERL5LIB $PATH
 ```
 ### Running the Pipeline
