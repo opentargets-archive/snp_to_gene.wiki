@@ -61,16 +61,11 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
    cd ${HOME}/work/pipeline
    git clone https://github.com/opentargets/snp_to_gene.git
 ```
-* Clone latest release of required Ensembl Modules:
+* Clone latest release of required Ensembl & Ensembl Variation API:
 ```sh
    cd ${HOME}/work/lib/
-   # create directory if it is not there
-   mkdir ${HOME}/work/lib/ensembl_env 
-   
-   # this will create the setup script ensembl.env
-   cd ${HOME}/work/lib/ensembl_env
-   ENS_VERSION=89
-   . /nfs/panda/ensembl/production/ensprod/ensembl-production_private/release_coordination/scripts/setup_environment.sh -e $ENS_VERSION
+   git clone https://github.com/Ensembl/ensembl.git
+   git clone https://github.com/Ensembl/ensembl-variation.git
 
 ```
 * Execute enviroment setup script:
