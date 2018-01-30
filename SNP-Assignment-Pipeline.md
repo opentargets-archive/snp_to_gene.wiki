@@ -82,7 +82,8 @@ The pipeline only assign to genes where the biotype is **_protein_coding & miRNA
   cd [snp_list_file_directory]
 
   split -l [chunk_size] [snp_list_file].txt [prefix]
-  split -l 4500 gwas_snp_2017_11_15.txt chunkGWAS_
+  split -l 5000 gwas_snp_2018_01_25.txt chunkGWAS_
+  split -l 5000 clinvarOct17_coords_20180129.tsv chunkEVA_
 ```
 * Create a chunk file list
 ```sh
