@@ -1,3 +1,6 @@
+**_This is deprecated, see https://github.com/opentargets/data_release/wiki/SNP2GENE-Pipeline for up-to-date information._**
+
+
 ## Pipeline Overview
 This pipeline is used to assigned SNPs from both EVA(ClinVar) and GWAS Catalog to genes along with their SO consequence term. 
 
